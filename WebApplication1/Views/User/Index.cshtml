@@ -5,6 +5,11 @@
 @{
     ViewData["Title"] = "Users";
 }
+<script>
+    function edit(id){
+        document.getElementById("Id").value=id;
+    }
+</script>
 
 <div class="text-center">
     <form asp-controller="User" asp-action="Search" method="get">
@@ -38,9 +43,36 @@
                     <td>@Model[i].FirstName</td>
                     <td>@Model[i].LastName</td>
                     <td>
-                        <a href="/User/Remove/@Model[i].Id" class="btn btn-danger">Del</a>
+                        <a href="/User/Remove/@Model[i].Id" class="btn btn-danger">Delete</a>
+                        <button onclick="edit(@Model[i].Id)" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                            Edit
+                        </button>
                     </td>
                 </tr>
             }
     </table>
+</div>
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Edit User</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form asp-controller="User" asp-action="Update" method="post">
+                <div class="modal-body">
+                    <div class="input-group" style="margin-bottom:15px;">
+                        <span class="input-group-text">Edit User</span>
+                        <input id="Id" name="Id" type="hidden" aria-label="Id" class="form-control">
+                        <input placeholder="First Name" name="FirstName" required type="text" aria-label="First name" class="form-control">
+                        <input placeholder="Last Name" name="LastName" required type="text" aria-label="Last name" class="form-control">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button class="btn btn-primary" type="submit">Save changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
 </div>

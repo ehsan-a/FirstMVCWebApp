@@ -6,7 +6,11 @@ namespace WebApplication1.Controllers
 {
     public class UserController : Controller
     {
-        private static Repository _repository = new Repository();
+        private static IRepository<User> _repository { get; set; }
+        public UserController(IRepository<User> repository)
+        {
+            _repository = repository;
+        }
         public IActionResult Index()
         {
             return View(_repository.GetAll());
@@ -24,6 +28,14 @@ namespace WebApplication1.Controllers
             {
                 _repository.Remove(user);
             }
+            return RedirectToAction("Index");
+        }
+        [HttpPost]
+        public IActionResult Update(User input)
+        {
+            var user = _repository.GetById(input.Id);
+            user.FirstName = input.FirstName;
+            user.LastName = input.LastName;
             return RedirectToAction("Index");
         }
         public IActionResult Search(string firstName, string lastName)
